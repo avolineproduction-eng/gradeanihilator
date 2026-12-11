@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Журнал оценок</title>
+<title>Grade Journal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
@@ -251,38 +251,38 @@ textarea.preview{
 <main class="wrap">
   <div class="topbar">
     <div class="datebox">
-      <label for="dateInput">Дата урока</label>
+      <label for="dateInput">Lesson date</label>
       <div class="date-row">
         <input type="date" id="dateInput">
         <span class="weekday" id="weekdayLabel"></span>
-        <button class="btn small" id="todayBtn" type="button">Сегодня</button>
+        <button class="btn small" id="todayBtn" type="button">Today</button>
       </div>
     </div>
-    <div class="saved" id="savedLabel">Оценки хранятся в этом браузере</div>
+    <div class="saved" id="savedLabel">Grades are stored in this browser</div>
   </div>
 
-  <nav class="tabs" role="tablist" aria-label="Разделы журнала">
-    <button type="button" role="tab" data-tab="lessons" aria-selected="true">Уроки дня</button>
-    <button type="button" role="tab" data-tab="entry" aria-selected="false">Ввод оценок</button>
-    <button type="button" role="tab" data-tab="history" aria-selected="false">Все оценки</button>
-    <button type="button" role="tab" data-tab="schedule" aria-selected="false">Расписание и классы</button>
+  <nav class="tabs" role="tablist" aria-label="Journal sections">
+    <button type="button" role="tab" data-tab="lessons" aria-selected="true">Today's Lessons</button>
+    <button type="button" role="tab" data-tab="entry" aria-selected="false">Enter Grades</button>
+    <button type="button" role="tab" data-tab="history" aria-selected="false">All Grades</button>
+    <button type="button" role="tab" data-tab="schedule" aria-selected="false">Schedule & Classes</button>
   </nav>
 
   <!-- Lessons of the day -->
   <section class="panel active" id="panel-lessons" role="tabpanel">
-    <h2 class="section" id="lessonsTitle">Уроки</h2>
-    <p class="lead">English — только твоя группа, оценка ставится в два нажатия: ученик, затем балл, журнал сам переходит к следующему. Спецкурсы и классный час — весь класс, оценки там не ставятся.</p>
+    <h2 class="section" id="lessonsTitle">Lessons</h2>
+    <p class="lead">English — your group only; grading takes two taps: a student, then a grade, and the journal moves on to the next student automatically. Electives and homeroom — the whole class, no grades there.</p>
     <div class="lessons" id="lessonsGrid"></div>
     <div id="hiddenBox"></div>
     <div class="card manual">
-      <h3>Добавить урок вручную</h3>
-      <p class="lead" style="margin-bottom:12px">Если расписание изменилось или урок вне сетки — например, замена или суббота.</p>
+      <h3>Add a lesson manually</h3>
+      <p class="lead" style="margin-bottom:12px">If the schedule changed or a lesson is outside the grid — for example, a substitution or a Saturday lesson.</p>
       <div class="form-grid">
-        <div class="field"><label for="manualClass">Класс</label><select id="manualClass"></select></div>
-        <div class="field"><label for="manualSubject">Предмет</label><select id="manualSubject"></select></div>
-        <div class="field"><label for="manualTime">Время</label><input id="manualTime" type="text" placeholder="14:10–14:50" autocomplete="off"></div>
-        <div class="field"><label for="manualRoom">Кабинет</label><input id="manualRoom" type="text" placeholder="212" autocomplete="off"></div>
-        <button class="btn primary" id="manualAdd" type="button">Добавить на эту дату</button>
+        <div class="field"><label for="manualClass">Class</label><select id="manualClass"></select></div>
+        <div class="field"><label for="manualSubject">Subject</label><select id="manualSubject"></select></div>
+        <div class="field"><label for="manualTime">Time</label><input id="manualTime" type="text" placeholder="14:10–14:50" autocomplete="off"></div>
+        <div class="field"><label for="manualRoom">Room</label><input id="manualRoom" type="text" placeholder="212" autocomplete="off"></div>
+        <button class="btn primary" id="manualAdd" type="button">Add for this date</button>
       </div>
     </div>
   </section>
@@ -291,13 +291,13 @@ textarea.preview{
   <section class="panel" id="panel-entry" role="tabpanel">
     <div class="card entry-controls">
       <div class="form-grid">
-        <div class="field"><label for="classSelect">Класс</label><select id="classSelect"></select></div>
-        <div class="field"><label for="subjectSelect">Предмет</label><select id="subjectSelect"></select></div>
-        <div class="field" id="maxField" hidden><label for="maxInput">Максимум баллов</label><input id="maxInput" type="number" min="1" max="100" step="1"></div>
+        <div class="field"><label for="classSelect">Class</label><select id="classSelect"></select></div>
+        <div class="field"><label for="subjectSelect">Subject</label><select id="subjectSelect"></select></div>
+        <div class="field" id="maxField" hidden><label for="maxInput">Maximum points</label><input id="maxInput" type="number" min="1" max="100" step="1"></div>
       </div>
       <div class="field" id="typeField" style="margin-top:12px">
-        <label>Тип оценки</label>
-        <div class="seg" id="typeSeg" role="group" aria-label="Тип оценки"></div>
+        <label>Grade type</label>
+        <div class="seg" id="typeSeg" role="group" aria-label="Grade type"></div>
       </div>
       <p class="lead" id="typeHint" style="margin:10px 0 0"></p>
       <div class="progress-wrap">
@@ -311,76 +311,76 @@ textarea.preview{
     <div class="entry-layout">
       <div>
         <div class="roster-tools">
-          <input type="search" id="rosterSearch" placeholder="Найти ученика…" aria-label="Найти ученика">
+          <input type="search" id="rosterSearch" placeholder="Find a student…" aria-label="Find a student">
         </div>
         <div class="card roster" id="roster"></div>
       </div>
 
-      <aside class="card pad" id="padCard" aria-label="Панель оценки">
-        <div class="who-now">Сейчас отмечаем</div>
+      <aside class="card pad" id="padCard" aria-label="Grade panel">
+        <div class="who-now">Marking now</div>
         <div class="name-now" id="padName">—</div>
         <div class="type-now" id="padType"></div>
         <div class="pad-grid" id="padGrid"></div>
         <div class="pad-grid wide" id="padActions"></div>
-        <p class="hint">Клавиши: 3–9 и 0 (=10) для ФО, стрелки ↑ ↓ — ученик, Backspace — стереть оценку.</p>
+        <p class="hint">Keys: 3–9 and 0 (=10) for FO, ↑ ↓ arrows — student, Backspace — clear grade.</p>
       </aside>
     </div>
 
     <div class="card export-box" id="exportBox">
-      <h3>Выгрузка этого урока для BilimClass</h3>
-      <p class="lead" style="margin-bottom:12px">Скопируй список и пришли его Muse или Claude — по нему оценки вносятся в BilimClass. CSV — тот же урок таблицей.</p>
+      <h3>Export this lesson for BilimClass</h3>
+      <p class="lead" style="margin-bottom:12px">Copy the list and send it to Muse or Claude — grades are entered into BilimClass from it. CSV is the same lesson as a table.</p>
       <div class="export-actions">
-        <button class="btn primary" id="copyLesson" type="button">Скопировать список</button>
-        <button class="btn" id="csvLesson" type="button">Скачать CSV урока</button>
+        <button class="btn primary" id="copyLesson" type="button">Copy list</button>
+        <button class="btn" id="csvLesson" type="button">Download lesson CSV</button>
       </div>
-      <textarea class="preview" id="exportPreview" readonly aria-label="Предпросмотр выгрузки урока"></textarea>
+      <textarea class="preview" id="exportPreview" readonly aria-label="Lesson export preview"></textarea>
     </div>
   </section>
 
   <!-- History / all grades -->
   <section class="panel" id="panel-history" role="tabpanel">
-    <h2 class="section">Все оценки</h2>
-    <p class="lead">Всё, что уже выставлено, по урокам. Отсюда можно скопировать или скачать любой урок отдельно — или выгрузить всё сразу.</p>
+    <h2 class="section">All Grades</h2>
+    <p class="lead">Everything already graded, by lesson. From here you can copy or download any lesson separately — or export everything at once.</p>
     <div class="history-tools">
-      <input type="search" id="historySearch" placeholder="Поиск: ученик, класс, предмет, дата…" aria-label="Поиск по оценкам">
-      <select id="historyClass" aria-label="Класс"></select>
+      <input type="search" id="historySearch" placeholder="Search: student, class, subject, date…" aria-label="Search grades">
+      <select id="historyClass" aria-label="Class"></select>
     </div>
     <div id="historyList"></div>
 
     <div class="card data-box">
-      <h3>Резервная копия и перенос</h3>
-      <p>Оценки хранятся только в этом браузере на этом устройстве. Скачивай резервную копию (JSON), чтобы не потерять данные при очистке браузера и чтобы перенести журнал в версию на GitHub: там открой этот же раздел и загрузи файл.</p>
+      <h3>Backup and transfer</h3>
+      <p>Grades are stored only in this browser on this device. Download a backup (JSON) so you don't lose data if the browser is cleared, and to move the journal to the GitHub version: open this same section there and upload the file.</p>
       <div class="export-actions">
-        <button class="btn primary" id="backupBtn" type="button">Скачать резервную копию (JSON)</button>
-        <button class="btn" id="csvAllBtn" type="button">Скачать все оценки (CSV)</button>
-        <label class="btn" for="importFile" style="cursor:pointer">Загрузить резервную копию…</label>
+        <button class="btn primary" id="backupBtn" type="button">Download backup (JSON)</button>
+        <button class="btn" id="csvAllBtn" type="button">Download all grades (CSV)</button>
+        <label class="btn" for="importFile" style="cursor:pointer">Upload backup…</label>
         <input type="file" id="importFile" accept=".json,application/json" hidden>
       </div>
       <div class="note import-pending" id="importPending"></div>
       <div class="export-actions" style="margin-top:14px">
-        <button class="btn danger" id="clearAllBtn" type="button">Удалить все данные журнала</button>
+        <button class="btn danger" id="clearAllBtn" type="button">Delete all journal data</button>
       </div>
     </div>
   </section>
 
   <!-- Schedule -->
   <section class="panel" id="panel-schedule" role="tabpanel">
-    <h2 class="section">Расписание недели</h2>
-    <p class="lead">25 уроков в неделю: 16 English, 8 спецкурсов и классный час. Расписание постоянное, повторяется каждую неделю, суббота свободна. Если в какой-то день что-то изменится, в «Уроках дня» урок можно скрыть на дату и добавить вручную.</p>
+    <h2 class="section">Weekly schedule</h2>
+    <p class="lead">25 lessons a week: 16 English, 8 electives and homeroom. The schedule is fixed and repeats every week; Saturday is free. If something changes on a day, in “Today's Lessons” you can hide a lesson for that date and add one manually.</p>
     <div class="week" id="weekGrid"></div>
-    <h2 class="section" style="margin-top:26px">Классы</h2>
-    <p class="lead">English — только твои группы: 94 ученика в шести классах. Спецкурсы — весь класс целиком, оценки там не ставятся. 3З и 3Ж не твои, их в журнале нет.</p>
+    <h2 class="section" style="margin-top:26px">Classes</h2>
+    <p class="lead">English — your groups only: 94 students in six classes. Electives — the whole class, no grades there. 3Z and 3Zh are not yours, they are not in the journal.</p>
     <div class="classes" id="classesGrid"></div>
     <div class="note">
-      <b>Как устроены оценки:</b> English — ФО по 10-балльной шкале, значения 3–10, на каждую дату урока.
-      В 5–7 классах СОР и СОЧ — баллы из максимума; в 4 классах вместо них ПО из 16.
-      На спецкурсах и классном часе оценки не ставятся.
+      <b>How grading works:</b> English — FO on a 10-point scale, values 3–10, for each lesson date.
+      In grades 5–7, SOR and SOCH are points out of a maximum; in grade 4, PO out of 16 is used instead.
+      No grades are given in electives or homeroom.
     </div>
   </section>
 
   <p class="foot">
-    Расписание — твоё постоянное; списки групп подтверждены тобой 10.12.2026.
-    <a href="https://www.bilimclass.kz/2026/schedule" target="_blank" rel="noopener">Моё расписание в BilimClass</a>
+    Schedule — your fixed one; group lists confirmed by you on 10.12.2026.
+    <a href="https://www.bilimclass.kz/2026/schedule" target="_blank" rel="noopener">My schedule in BilimClass</a>
   </p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -388,20 +388,20 @@ textarea.preview{
 "use strict";
 /* ===== Data confirmed by Vladimir 10.12.2026: his English groups only ===== */
 var CLASSES = [
-  {id:"4B",  label:"4Б", grade:4, group:"1 группа", subjects:["English","Enjoy English"]},
-  {id:"4V",  label:"4В", grade:4, group:"1 группа", subjects:["English"]},
-  {id:"5V",  label:"5В", grade:5, group:"1 группа", subjects:["English","English Grammar in use"]},
-  {id:"5Zh", label:"5Ж", grade:5, group:"1 группа", subjects:["English","English Grammar in use"]},
-  {id:"5Z",  label:"5З", grade:5, group:"2 группа", subjects:["English"]},
-  {id:"7B",  label:"7Б", grade:7, group:"2 группа", subjects:["English","English Grammar in use","Классный час"]}
+  {id:"4B",  label:"4B", grade:4, group:"Group 1", subjects:["English","Enjoy English"]},
+  {id:"4V",  label:"4V", grade:4, group:"Group 1", subjects:["English"]},
+  {id:"5V",  label:"5V", grade:5, group:"Group 1", subjects:["English","English Grammar in use"]},
+  {id:"5Zh", label:"5Zh", grade:5, group:"Group 1", subjects:["English","English Grammar in use"]},
+  {id:"5Z",  label:"5Z", grade:5, group:"Group 2", subjects:["English"]},
+  {id:"7B",  label:"7B", grade:7, group:"Group 2", subjects:["English","English Grammar in use","Homeroom"]}
 ];
 /* English: ONLY Vladimir's subgroups (94 students). Confirmed by Vladimir 10.12.2026. */
 var ROSTERS = {"4B": ["Айтжанов Аслан", "Алматаев Алишер", "Амангелды Айназ", "Антонин Глеб", "Аристанова Аделина", "Аюпова Айша", "Бектен Амангелді", "Болат Ахмади", "Гаджиев Джабраил", "Гаджиева Севинч", "Гончарова Иулиания", "Дабыл Умар", "Досмулла Алуа", "Есенева Зарина", "Ешманов Азиз", "Жарылкапов Жангирхан", "Коптлеуов Жансеит", "Қайратқызы Зере", "Литвиненко Яна"], "4V": ["Акимжанова Амели", "Аққайыр Жанель", "Байдулина Аяна", "Блотницкий Давид", "Блохина Ксения", "Борейчук Анжелика", "Виноградова Дарья", "Галюга Ульяна", "Горчакова Софья", "Досмурзаева Корлан", "Еламан Батыр", "Елеманов Алинур", "Зобенко Мерослава", "Истаева Айсара", "Утарбаев Арнұр"], "5V": ["Касенова Румия", "Кожагулов Артур", "Кубайдулла Нуртас", "Кудайбергенов Аламгир", "Левкевич Макар", "Молтабаров Максад", "Мұратұлы Ержан", "Насырова Самира", "Садыкова Нелли", "Сатиев Санжар", "Тасжанов Эмиль", "Тургаев Омар", "Хазиахметова Эмма", "Шукаев Абдэль", "Яцук Елизавета"], "5Zh": ["Абен Алан", "Аққожин Қасым", "Алиева Асылай", "Алпамыс Заңғар", "Балгазин Бекет Али", "Балмагамбетова Альбина", "Бауржанқызы Асылжан", "Дартаев Агзам", "Дейнега Мария", "Дмитриев Алексей", "Довгошей Даниэль", "Дузбаев Олжас", "Жолдыбаева Айсана", "Жумабаева Асем", "Закарья Айлин", "Исмагулова Дана", "Исмаилов Асет", "Калдыбаева Мадина"], "5Z": ["Коканова Эмина", "Қонысбай Алида", "Магзумова Зарина", "Макар Тамирлан", "Мендибаева Самира", "Мендыгалиев Али", "Мизамбаев Тимур", "Никонов Макар", "Нурмухамбетова Медина", "Төлепберген Нұр", "Франк Даника", "Шакимуратов Мансур"], "7B": ["Айдынов Ислам", "Бекенова Аделия", "Ермек Саят", "Муханова Майя", "Нажмадинова Ясмин", "Нурмагамбетова Зере", "Өтебаева Айша", "Сидак Валерия", "Сыдыкова Раяна", "Тарасов Данил", "Ткаченко Анна", "Тулегенова Айша", "Хабидуллаев Жан", "Шайхыбекова Айлин", "Шакимуратов Мардан"]};
-/* Facultatives: whole class, no grades. Key: classId|subject */
+/* Electives: whole class, no grades. Key: classId|subject */
 var FACULTATIVE_ROSTERS = {"4B|Enjoy English": ["Айтжанов Аслан", "Алматаев Алишер", "Алмен Латифа", "Амангелды Айназ", "Антонин Глеб", "Аристанова Аделина", "Аюпова Айша", "Бектен Амангелді", "Болат Ахмади", "Гаджиев Джабраил", "Гаджиева Севинч", "Гончарова Иулиания", "Дабыл Умар", "Досмулла Алуа", "Есенева Зарина", "Ешманов Азиз", "Жаксыкельдэ Адия", "Жарылкапов Жангирхан", "Коптлеуов Жансеит", "Қайратқызы Зере", "Литвиненко Яна", "Мускабаева Амая", "Мұсса Аяна", "Мұхамбедин Айлан", "Нагимова Раяна", "Назар Арман", "Нуралиева Даяна", "Нурмағанбетова Ясина", "Омар Арыстан", "Өтеген Айым", "Рахатов Санжар", "Сисен Али", "Султан Амир", "Танкевич Амалия", "Темірбек Айдана", "Тумаев Давид", "Фаткулла Даяна", "Хайрушина Махаббат"], "5V|English Grammar in use": ["Айсұлтан Рауан", "Аракелян Амелия", "Байжанов Алимжан", "Байнаков Абулхайр", "Бахитжан Эмин", "Бахыт Медина", "Гуненко Анна", "Дабыл Али", "Ергарин Дмитрий", "Ещанова Сафина", "Жалгасов Амир", "Жанбатырқызы Амели", "Илиясова Дамели", "Исаева Инкар", "Карасаев Ануар", "Касенова Румия", "Кожагулов Артур", "Кубайдулла Нуртас", "Кудайбергенов Аламгир", "Левкевич Макар", "Молтабаров Максад", "Мұратұлы Ержан", "Насырова Самира", "Садыкова Нелли", "Сатиев Санжар", "Тасжанов Эмиль", "Тургаев Омар", "Хазиахметова Эмма", "Шукаев Абдэль", "Яцук Елизавета"], "5Zh|English Grammar in use": ["Абен Алан", "Аққожин Қасым", "Алиева Асылай", "Алпамыс Заңғар", "Балгазин Бекет Али", "Балмагамбетова Альбина", "Бауржанқызы Асылжан", "Гаранькина Есения", "Дартаев Агзам", "Дейнега Мария", "Дмитриев Алексей", "Довгошей Даниэль", "Дузбаев Олжас", "Жолдыбаева Айсана", "Жумабаева Асем", "Закарья Айлин", "Исмагулова Дана", "Исмаилов Асет", "Калдыбаева Мадина", "Калиниченко Милана", "Лукпанов Лукас", "Максимов Макар", "Маркелова Дарья", "Московченко Милан", "Мурзагулова Айсана", "Мусатов Саян", "Нургалиева Аиша", "Омаров Алимжан", "Подтемкина Майя", "Салихова Зере", "Сырлыбаева Дария", "Таскарин Мадияр", "Уразбаев Алишер", "Утегенова Нурила", "Хмелевский Роман", "Хозуева Риана", "Шишкалов Владислав"], "7B|English Grammar in use": ["Айдынов Ислам", "Аскат Радмир", "Ахдаулет Ниязхан", "Бахыткерей Адия", "Бекенова Аделия", "Джанглышбаев Абил Мансур", "Ермек Саят", "Жандосұлы Нұралы", "Жеткерген Омар", "Коныспай Али", "Копыльченко Мария", "Кушпас Аида", "Левицкий Глеб", "Мухамедзянова Эмилия", "Муханова Майя", "Нажмадинова Ясмин", "Нурмагамбетова Зере", "Өтебаева Айша", "Сейтжан Таир", "Сидак Валерия", "Сыдыкова Раяна", "Тарасов Данил", "Ткаченко Анна", "Тулегенова Айша", "Хабидуллаев Жан", "Халилов Батырхан", "Шайхыбекова Айлин", "Шакимуратов Мардан"]};
 var FACULTATIVE = {"Enjoy English":1,"English Grammar in use":1};
 /* Weekly schedule given by Vladimir himself; repeats every week, constant.
-   weekday: 1 = Monday … 5 = Friday. 25 lessons: 16 English, 8 спецкурс, 1 классный час. */
+   weekday: 1 = Monday … 5 = Friday. 25 lessons: 16 English, 8 electives, 1 homeroom. */
 var SCHEDULE = {
   1:[
     {time:"10:25–11:05",classId:"4B",subject:"English",room:"212"},
@@ -415,7 +415,7 @@ var SCHEDULE = {
     {time:"14:45–15:25",classId:"5Zh",subject:"English",room:"207"},
     {time:"16:25–17:05",classId:"7B",subject:"English",room:"210"},
     {time:"17:50–18:35",classId:"5V",subject:"English Grammar in use",room:"102"},
-    {time:"18:40–19:20",classId:"7B",subject:"Классный час",room:"210"}
+    {time:"18:40–19:20",classId:"7B",subject:"Homeroom",room:"210"}
   ],
   3:[
     {time:"11:55–12:35",classId:"4B",subject:"Enjoy English",room:"212"},
@@ -439,10 +439,10 @@ var SCHEDULE = {
     {time:"17:05–17:50",classId:"5V",subject:"English Grammar in use",room:"102"}
   ]
 };
-var WEEKDAYS = ["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
-var WEEKDAYS_CAP = ["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
-var MONTHS = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
-var TYPE_LABELS = {FO:"ФО",SOR:"СОР",SOCH:"СОЧ",PO:"ПО"};
+var WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var WEEKDAYS_CAP = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var TYPE_LABELS = {FO:"FO",SOR:"SOR",SOCH:"SOCH",PO:"PO"};
 
 /* ===== State ===== */
 var STORAGE_KEY = "zhurnal-otsenok-v1";
@@ -469,9 +469,9 @@ function setSavedLabel(ok){
   if(ok){
     var d=new Date();
     var hh=String(d.getHours()).padStart(2,"0"), mm=String(d.getMinutes()).padStart(2,"0");
-    el.innerHTML = "Сохранено в этом браузере · <b>"+hh+":"+mm+"</b><br>Резервная копия — во вкладке «Все оценки»";
+    el.innerHTML = "Saved in this browser · <b>"+hh+":"+mm+"</b><br>Backup — in the “All Grades” tab";
   }else{
-    el.innerHTML = "<b>Браузер не даёт сохранять.</b><br>Скачай резервную копию во вкладке «Все оценки»";
+    el.innerHTML = "<b>The browser won't let me save.</b><br>Download a backup in the “All Grades” tab";
   }
 }
 
@@ -479,10 +479,10 @@ function setSavedLabel(ok){
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function classById(id){for(var i=0;i<CLASSES.length;i++){if(CLASSES[i].id===id)return CLASSES[i];}return CLASSES[0];}
-function isNoGradeSubject(subject){return !!FACULTATIVE[subject]||subject==="Классный час";}
+function isNoGradeSubject(subject){return !!FACULTATIVE[subject]||subject==="Homeroom";}
 function rosterOf(classId,subject){
   if(subject&&FACULTATIVE[subject]) return FACULTATIVE_ROSTERS[classId+"|"+subject]||[];
-  if(subject==="Классный час") return FACULTATIVE_ROSTERS[classId+"|English Grammar in use"]||ROSTERS[classId]||[];
+  if(subject==="Homeroom") return FACULTATIVE_ROSTERS[classId+"|English Grammar in use"]||ROSTERS[classId]||[];
   return ROSTERS[classId]||[];
 }
 function sanitizeState(){
@@ -533,7 +533,7 @@ function copyText(text,okMsg){
     var done=false;
     try{done=document.execCommand("copy");}catch(e){}
     ta.remove();
-    toast(done?okMsg:"Не удалось скопировать — выдели текст вручную");
+    toast(done?okMsg:"Couldn't copy — select the text manually");
   }
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(function(){toast(okMsg);},fallback);
@@ -564,8 +564,8 @@ if(classById(ui.classId).subjects.indexOf(ui.subject)<0) ui.subject=classById(ui
 function typeOptions(){
   var cls=classById(ui.classId);
   if(isNoGradeSubject(ui.subject)) return [];
-  if(cls.grade===4) return [{id:"FO",label:"ФО"},{id:"PO",label:"ПО"}];
-  return [{id:"FO",label:"ФО"},{id:"SOR",label:"СОР"},{id:"SOCH",label:"СОЧ"}];
+  if(cls.grade===4) return [{id:"FO",label:"FO"},{id:"PO",label:"PO"}];
+  return [{id:"FO",label:"FO"},{id:"SOR",label:"SOR"},{id:"SOCH",label:"SOCH"}];
 }
 function defaultMax(typeId){
   var cls=classById(ui.classId);
@@ -576,14 +576,14 @@ function defaultMax(typeId){
 }
 function typeHint(){
   var cls=classById(ui.classId);
-  if(ui.typeId==="FO") return "ФО — формативное оценивание, 10-балльная шкала, значения от 3 до 10.";
-  if(ui.typeId==="PO") return "ПО — промежуточное оценивание в 4 классе, максимум 16 баллов.";
+  if(ui.typeId==="FO") return "FO — formative assessment, 10-point scale, values from 3 to 10.";
+  if(ui.typeId==="PO") return "PO — interim assessment in grade 4, maximum 16 points.";
   if(ui.typeId==="SOR"){
     return cls.grade===7
-      ? "СОР — баллы из максимума. В BilimClass для 7Б встречались максимумы 10 и 8 — проверь максимум именно этой работы."
-      : "СОР — баллы из максимума. В BilimClass для 5 классов встречались максимумы 7 и 9 — проверь максимум именно этой работы.";
+      ? "SOR — points out of a maximum. In BilimClass for 7B, maxima of 10 and 8 have been seen — check the maximum for this particular work."
+      : "SOR — points out of a maximum. In BilimClass for grade 5, maxima of 7 and 9 have been seen — check the maximum for this particular work.";
   }
-  if(ui.typeId==="SOCH") return "СОЧ — баллы из максимума "+defaultMax("SOCH")+".";
+  if(ui.typeId==="SOCH") return "SOCH — points out of a maximum of "+defaultMax("SOCH")+".";
   return "";
 }
 function isPointsType(){return ui.typeId==="SOR"||ui.typeId==="SOCH"||ui.typeId==="PO";}
@@ -642,13 +642,13 @@ function lessonsForDate(iso){
 function renderLessons(){
   var d=dateOf(ui.date);
   $("weekdayLabel").textContent=fmtDateLong(ui.date);
-  $("lessonsTitle").textContent="Уроки: "+WEEKDAYS[d.getDay()]+", "+d.getDate()+" "+MONTHS[d.getMonth()];
+  $("lessonsTitle").textContent="Lessons: "+WEEKDAYS[d.getDay()]+", "+d.getDate()+" "+MONTHS[d.getMonth()];
   var lessons=lessonsForDate(ui.date);
   var grid=$("lessonsGrid");
   if(!lessons.length){
-    grid.innerHTML='<div class="card empty" style="grid-column:1/-1">На эту дату уроков по расписанию нет.'+
-      (d.getDay()===0||d.getDay()===6?" Выходной.":"")+
-      '<br>Если урок всё же есть — добавь его вручную ниже.</div>';
+    grid.innerHTML='<div class="card empty" style="grid-column:1/-1">No scheduled lessons for this date.'+
+      (d.getDay()===0||d.getDay()===6?" Day off.":"")+
+      '<br>If there is a lesson after all — add it manually below.</div>';
   }else{
     grid.innerHTML=lessons.map(function(l,idx){
       var cls=classById(l.classId);
@@ -656,26 +656,26 @@ function renderLessons(){
       var noGrade=isNoGradeSubject(l.subject);
       var marked=noGrade?0:markedStudents(ui.date,l.classId,l.subject);
       var chip = noGrade
-        ? '<span class="chip">оценки не ставятся · весь класс, '+total+' уч.</span>'
+        ? '<span class="chip">no grades · whole class, '+total+' students</span>'
         : marked===0
-        ? '<span class="chip">ещё не отмечено</span>'
+        ? '<span class="chip">not marked yet</span>'
         : (marked>=total
-            ? '<span class="chip done">отмечено '+marked+' из '+total+'</span>'
-            : '<span class="chip part">отмечено '+marked+' из '+total+'</span>');
+            ? '<span class="chip done">marked '+marked+' of '+total+'</span>'
+            : '<span class="chip part">marked '+marked+' of '+total+'</span>');
       var meta=[];
-      if(l.room) meta.push("кабинет "+esc(l.room));
-      if(l.subject==="English") meta.push("моя группа · "+esc(cls.group)+" · "+total+" уч.");
-      if(FACULTATIVE[l.subject]) meta.push("спецкурс · весь класс");
-      if(l.subject==="Классный час") meta.push("классный час · весь класс");
-      if(l.manual) meta.push("добавлен вручную");
+      if(l.room) meta.push("room "+esc(l.room));
+      if(l.subject==="English") meta.push("my group · "+esc(cls.group)+" · "+total+" students");
+      if(FACULTATIVE[l.subject]) meta.push("elective · whole class");
+      if(l.subject==="Homeroom") meta.push("homeroom · whole class");
+      if(l.manual) meta.push("added manually");
       return '<article class="card lesson">'+
-        '<button type="button" class="hide" data-hide="'+idx+'" title="'+(l.manual?"Удалить этот урок":"Скрыть урок на эту дату")+'" aria-label="'+(l.manual?"Удалить этот урок":"Скрыть урок на эту дату")+'">×</button>'+
-        '<div class="time">'+esc(l.time||"время не указано")+'</div>'+
+        '<button type="button" class="hide" data-hide="'+idx+'" title="'+(l.manual?"Delete this lesson":"Hide this lesson for this date")+'" aria-label="'+(l.manual?"Delete this lesson":"Hide this lesson for this date")+'">×</button>'+
+        '<div class="time">'+esc(l.time||"no time given")+'</div>'+
         '<div class="cls">'+esc(cls.label)+'</div>'+
         '<div class="subj">'+esc(l.subject)+'</div>'+
         '<div class="meta">'+meta.map(function(m){return "<span>"+m+"</span>";}).join("")+'</div>'+
         '<div class="row">'+chip+
-        '<button type="button" class="btn primary" data-open="'+idx+'">'+(noGrade?"Посмотреть список":"Выставить оценки")+'</button></div>'+
+        '<button type="button" class="btn primary" data-open="'+idx+'">'+(noGrade?"View list":"Enter grades")+'</button></div>'+
         '</article>';
     }).join("");
     grid.querySelectorAll("[data-open]").forEach(function(btn){
@@ -689,10 +689,10 @@ function renderLessons(){
         var l=lessons[Number(btn.getAttribute("data-hide"))];
         if(l.manual){
           state.manualLessons=state.manualLessons.filter(function(m){return m.id!==l.id;});
-          toast("Урок удалён");
+          toast("Lesson deleted");
         }else{
           state.hiddenLessons[[ui.date,l.time,l.classId,l.subject].join("|")]=1;
-          toast("Урок скрыт на эту дату");
+          toast("Lesson hidden for this date");
         }
         save(); renderLessons();
       });
@@ -700,14 +700,14 @@ function renderLessons(){
   }
   var hiddenCount=Object.keys(state.hiddenLessons).filter(function(k){return k.indexOf(ui.date+"|")===0;}).length;
   $("hiddenBox").innerHTML = hiddenCount
-    ? '<p style="margin:14px 0 0"><button type="button" class="btn small" id="restoreHidden">Вернуть скрытые уроки на эту дату ('+hiddenCount+')</button></p>'
+    ? '<p style="margin:14px 0 0"><button type="button" class="btn small" id="restoreHidden">Restore hidden lessons for this date ('+hiddenCount+')</button></p>'
     : "";
   var restore=$("restoreHidden");
   if(restore) restore.addEventListener("click",function(){
     Object.keys(state.hiddenLessons).forEach(function(k){
       if(k.indexOf(ui.date+"|")===0) delete state.hiddenLessons[k];
     });
-    save(); renderLessons(); toast("Скрытые уроки возвращены");
+    save(); renderLessons(); toast("Hidden lessons restored");
   });
 }
 function openLesson(classId,subject){
@@ -721,9 +721,9 @@ function openLesson(classId,subject){
 
 /* ===== Rendering: entry ===== */
 function fillClassSelect(sel,includeAll){
-  sel.innerHTML=(includeAll?'<option value="">Все классы</option>':"")+
+  sel.innerHTML=(includeAll?'<option value="">All classes</option>':"")+
     CLASSES.map(function(c){
-      return '<option value="'+c.id+'">'+esc(c.label)+" · "+rosterOf(c.id).length+" уч.</option>";
+      return '<option value="'+c.id+'">'+esc(c.label)+" · "+rosterOf(c.id).length+" students</option>";
     }).join("");
 }
 function fillSubjectSelect(sel,classId){
@@ -734,7 +734,7 @@ function fillSubjectSelect(sel,classId){
 function badgeClass(entry){
   if(!entry) return "";
   var v=entry.value;
-  if(v==="Отсутствовал") return "g-absent";
+  if(v==="Absent") return "g-absent";
   var n=Number(v);
   if(entry.typeId==="FO"){
     if(n>=9)return "g-high"; if(n>=7)return "g-mid"; if(n>=5)return "g-low"; return "g-bad";
@@ -744,7 +744,7 @@ function badgeClass(entry){
 }
 function badgeText(entry){
   if(!entry) return "—";
-  if(entry.value==="Отсутствовал") return "отсутств.";
+  if(entry.value==="Absent") return "absent";
   if(entry.max && entry.typeId!=="FO") return entry.value+" / "+entry.max;
   return String(entry.value);
 }
@@ -769,32 +769,32 @@ function renderEntryControls(){
   $("padCard").hidden=noGrade;
   $("exportBox").hidden=noGrade;
   $("typeHint").textContent=noGrade
-    ? "Оценки здесь не ставятся — это весь класс ("+rosterOf(ui.classId,ui.subject).length+" учеников)."
+    ? "No grades here — this is the whole class ("+rosterOf(ui.classId,ui.subject).length+" students)."
     : typeHint();
   var cls=classById(ui.classId);
   $("rosterNote").innerHTML=noGrade
-    ? "<b>"+esc(ui.subject)+":</b> весь класс целиком, "+rosterOf(ui.classId,ui.subject).length+" учеников. Оценки на спецкурсах и классном часе не ставятся."
-    : "<b>English, "+esc(cls.label)+":</b> только твоя группа ("+esc(cls.group)+"), "+rosterOf(ui.classId).length+" учеников.";
+    ? "<b>"+esc(ui.subject)+":</b> the whole class, "+rosterOf(ui.classId,ui.subject).length+" students. No grades are given in electives or homeroom."
+    : "<b>English, "+esc(cls.label)+":</b> your group only ("+esc(cls.group)+"), "+rosterOf(ui.classId).length+" students.";
 }
 function renderProgress(){
   if(isNoGradeSubject(ui.subject)){
-    $("progressText").innerHTML="Весь класс: <b>"+rosterOf(ui.classId,ui.subject).length+" учеников</b> · оценки не ставятся";
+    $("progressText").innerHTML="Whole class: <b>"+rosterOf(ui.classId,ui.subject).length+" students</b> · no grades";
     $("averageText").textContent="";
     $("progressBar").style.width="0%";
     return;
   }
   var total=rosterOf(ui.classId).length;
   var entries=entriesFor(ui.date,ui.classId,ui.subject,ui.typeId);
-  var absent=entries.filter(function(e){return e.value==="Отсутствовал";}).length;
+  var absent=entries.filter(function(e){return e.value==="Absent";}).length;
   var graded=entries.length-absent;
-  $("progressText").innerHTML="Отмечено <b>"+entries.length+" из "+total+"</b>"+
-    (absent?" · отсутствовало: <b>"+absent+"</b>":"");
+  $("progressText").innerHTML="Marked <b>"+entries.length+" of "+total+"</b>"+
+    (absent?" · absent: <b>"+absent+"</b>":"");
   var numeric=entries.filter(function(e){return !isNaN(Number(e.value));});
   if(numeric.length){
     var sum=numeric.reduce(function(a,e){return a+Number(e.value);},0);
-    var avg=(sum/numeric.length).toFixed(2).replace(".",",");
-    $("averageText").innerHTML=(ui.typeId==="FO"?"Средний балл ФО: ":"Средний балл: ")+"<b>"+avg+"</b>"+
-      (isPointsType()?" из "+ui.max:"");
+    var avg=(sum/numeric.length).toFixed(2);
+    $("averageText").innerHTML=(ui.typeId==="FO"?"Average FO grade: ":"Average grade: ")+"<b>"+avg+"</b>"+
+      (isPointsType()?" out of "+ui.max:"");
   }else{
     $("averageText").textContent="";
   }
@@ -809,7 +809,7 @@ function renderRoster(){
     ui.selected=firstFree||students[0]||null;
   }
   if(!students.length){
-    $("roster").innerHTML='<div class="empty">Никого не нашлось. Проверь поиск.</div>';
+    $("roster").innerHTML='<div class="empty">No one found. Check your search.</div>';
   }else if(noGrade){
     $("roster").innerHTML=students.map(function(student){
       return '<div class="student plain"><span class="num">'+(all.indexOf(student)+1)+"</span>"+
@@ -840,11 +840,11 @@ function padValues(){
 }
 function renderPad(){
   var cls=classById(ui.classId);
-  $("padName").textContent=ui.selected||"Выбери ученика";
+  $("padName").textContent=ui.selected||"Choose a student";
   var entry=ui.selected?currentEntry(ui.selected):null;
   $("padType").textContent=cls.label+" · "+ui.subject+" · "+TYPE_LABELS[ui.typeId]+
-    (isPointsType()?" из "+ui.max:"")+" · "+fmtDate(ui.date)+
-    (entry?" · сейчас: "+badgeText(entry):"");
+    (isPointsType()?" out of "+ui.max:"")+" · "+fmtDate(ui.date)+
+    (entry?" · now: "+badgeText(entry):"");
   var grid=$("padGrid");
   grid.className="pad-grid"+(isPointsType()?" points":"");
   grid.innerHTML=padValues().map(function(v){
@@ -855,14 +855,14 @@ function renderPad(){
     btn.addEventListener("click",function(){setGrade(btn.getAttribute("data-value"));});
   });
   var actions=[];
-  actions.push({id:"absent",label:"Отсутствовал"});
-  actions.push({id:"clear",label:"Стереть оценку"});
+  actions.push({id:"absent",label:"Absent"});
+  actions.push({id:"clear",label:"Clear grade"});
   $("padActions").innerHTML=actions.map(function(a){
     return '<button type="button" data-action="'+a.id+'" '+(ui.selected?"":"disabled")+">"+a.label+"</button>";
   }).join("");
   $("padActions").querySelectorAll("[data-action]").forEach(function(btn){
     btn.addEventListener("click",function(){
-      if(btn.getAttribute("data-action")==="absent") setGrade("Отсутствовал");
+      if(btn.getAttribute("data-action")==="absent") setGrade("Absent");
       else clearGrade();
     });
   });
@@ -891,7 +891,7 @@ function setGrade(value){
   var finished=!next;
   if(next) ui.selected=next;
   renderRoster(); renderPad(); renderPreview();
-  if(finished) toast("Все видимые ученики отмечены");
+  if(finished) toast("All visible students are marked");
   else{
     var row=$("roster").querySelector('[data-student="'+CSS.escape(ui.selected)+'"]');
     if(row) row.scrollIntoView({block:"nearest"});
@@ -918,8 +918,8 @@ function lessonExportText(date,classId,subject,typeId){
   var max=null;
   entries.forEach(function(e){if(e.max)max=e.max;});
   var head=fmtDate(date)+" · "+cls.label+" ("+classId+", "+cls.group+") · "+subject+" · "+TYPE_LABELS[typeId]+
-    (max&&typeId!=="FO"?" (максимум "+max+")":"");
-  if(!entries.length) return head+"\n(оценок пока нет)";
+    (max&&typeId!=="FO"?" (maximum "+max+")":"");
+  if(!entries.length) return head+"\n(no grades yet)";
   var lines=entries.map(function(e,i){
     return (i+1)+". "+e.student+" — "+e.value+(e.max&&typeId!=="FO"&&!isNaN(Number(e.value))?" / "+e.max:"");
   });
@@ -974,7 +974,7 @@ function renderHistory(){
     .sort(function(a,b){return b.date.localeCompare(a.date)||a.classId.localeCompare(b.classId);});
   var box=$("historyList");
   if(!list.length){
-    box.innerHTML='<div class="card empty">Оценок пока нет. Выставь первые во вкладке «Уроки дня» — они появятся здесь.</div>';
+    box.innerHTML='<div class="card empty">No grades yet. Enter the first ones in the “Today\'s Lessons” tab — they will appear here.</div>';
     return;
   }
   box.innerHTML=list.map(function(g,idx){
@@ -983,12 +983,12 @@ function renderHistory(){
     return '<article class="card group">'+
       '<div class="group-head"><div class="group-title">'+fmtDate(g.date)+' · <span class="cls">'+esc(cls.label)+"</span> · "+
         esc(g.subject)+" · "+esc(TYPE_LABELS[g.typeId])+
-        ' <span class="chip'+(g.entries.length>=total?" done":" part")+'">'+g.entries.length+" из "+total+"</span></div>"+
+        ' <span class="chip'+(g.entries.length>=total?" done":" part")+'">'+g.entries.length+" of "+total+"</span></div>"+
       '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
-        '<button type="button" class="btn small" data-gcopy="'+idx+'">Скопировать</button>'+
+        '<button type="button" class="btn small" data-gcopy="'+idx+'">Copy</button>'+
         '<button type="button" class="btn small" data-gcsv="'+idx+'">CSV</button>'+
-        '<button type="button" class="btn small" data-gopen="'+idx+'">Открыть</button>'+
-        '<button type="button" class="btn small danger" data-gdel="'+idx+'">Удалить урок</button>'+
+        '<button type="button" class="btn small" data-gopen="'+idx+'">Open</button>'+
+        '<button type="button" class="btn small danger" data-gdel="'+idx+'">Delete lesson</button>'+
       "</div></div>"+
       '<ul class="group-list">'+g.entries.map(function(e){
         return "<li><span>"+esc(e.student)+'</span><span class="v">'+esc(badgeText(e))+"</span></li>";
@@ -997,14 +997,14 @@ function renderHistory(){
   box.querySelectorAll("[data-gcopy]").forEach(function(btn){
     btn.addEventListener("click",function(){
       var g=list[Number(btn.getAttribute("data-gcopy"))];
-      copyText(lessonExportText(g.date,g.classId,g.subject,g.typeId),"Список урока скопирован");
+      copyText(lessonExportText(g.date,g.classId,g.subject,g.typeId),"Lesson list copied");
     });
   });
   box.querySelectorAll("[data-gcsv]").forEach(function(btn){
     btn.addEventListener("click",function(){
       var g=list[Number(btn.getAttribute("data-gcsv"))];
       download(lessonCsvName(g.date,g.classId,g.subject,g.typeId),entriesCsv(g.entries),"text/csv;charset=utf-8");
-      toast("CSV урока скачан");
+      toast("Lesson CSV downloaded");
     });
   });
   box.querySelectorAll("[data-gopen]").forEach(function(btn){
@@ -1019,8 +1019,8 @@ function renderHistory(){
   box.querySelectorAll("[data-gdel]").forEach(function(btn){
     btn.addEventListener("click",function(){
       if(!btn.dataset.armed){
-        btn.dataset.armed="1"; btn.classList.add("armed"); btn.textContent="Точно удалить? Нажми ещё раз";
-        setTimeout(function(){delete btn.dataset.armed;btn.classList.remove("armed");btn.textContent="Удалить урок";},3500);
+        btn.dataset.armed="1"; btn.classList.add("armed"); btn.textContent="Delete for sure? Tap again";
+        setTimeout(function(){delete btn.dataset.armed;btn.classList.remove("armed");btn.textContent="Delete lesson";},3500);
         return;
       }
       var g=list[Number(btn.getAttribute("data-gdel"))];
@@ -1028,7 +1028,7 @@ function renderHistory(){
         delete state.grades[gradeKey(e.date,e.classId,e.subject,e.typeId,e.student)];
       });
       save(); renderHistory(); renderLessons(); renderEntry();
-      toast("Оценки урока удалены");
+      toast("Lesson grades deleted");
     });
   });
 }
@@ -1039,25 +1039,25 @@ function renderSchedule(){
   $("weekGrid").innerHTML=order.map(function(dow){
     var items=(SCHEDULE[dow]||[]).map(function(l){
       var cls=classById(l.classId);
-      var meta=["кабинет "+l.room];
-      if(l.subject==="English") meta.push("моя группа · "+cls.group+" · "+rosterOf(l.classId).length+" уч.");
-      if(FACULTATIVE[l.subject]) meta.push("спецкурс · весь класс, оценки не ставятся");
-      if(l.subject==="Классный час") meta.push("весь класс, оценки не ставятся");
+      var meta=["room "+l.room];
+      if(l.subject==="English") meta.push("my group · "+cls.group+" · "+rosterOf(l.classId).length+" students");
+      if(FACULTATIVE[l.subject]) meta.push("elective · whole class, no grades");
+      if(l.subject==="Homeroom") meta.push("whole class, no grades");
       return "<li><div class=\"t\">"+esc(l.time)+'</div><div class="s">'+esc(cls.label)+" · "+esc(l.subject)+
         '</div><div class="m">'+esc(meta.join(" · "))+"</div></li>";
     }).join("");
     return '<div class="card day"><h3>'+WEEKDAYS_CAP[dow]+"</h3><ul>"+items+"</ul></div>";
   }).join("")+
-  '<div class="card day"><h3>Суббота</h3><p class="m" style="color:var(--muted);margin:0">Уроков нет.</p></div>';
+  '<div class="card day"><h3>Saturday</h3><p class="m" style="color:var(--muted);margin:0">No lessons.</p></div>';
   $("classesGrid").innerHTML=CLASSES.map(function(c){
     var fac=c.subjects.filter(function(x){return FACULTATIVE[x];}).map(function(x){
-      return x+" — весь класс, "+rosterOf(c.id,x).length+" уч., без оценок";
+      return x+" — whole class, "+rosterOf(c.id,x).length+" students, no grades";
     });
     return '<article class="card class-card"><div class="cls">'+esc(c.label)+
       ' <span style="font-size:15px;color:var(--muted);font-family:inherit">('+esc(c.id)+")</span></div>"+
-      "<p><b>English: "+rosterOf(c.id).length+" учеников</b> · моя группа ("+esc(c.group)+")</p>"+
+      "<p><b>English: "+rosterOf(c.id).length+" students</b> · my group ("+esc(c.group)+")</p>"+
       fac.map(function(f){return "<p>"+esc(f)+"</p>";}).join("")+
-      (c.subjects.indexOf("Классный час")>=0?"<p>Классный час — весь класс, без оценок</p>":"")+
+      (c.subjects.indexOf("Homeroom")>=0?"<p>Homeroom — whole class, no grades</p>":"")+
       "</article>";
   }).join("");
 }
@@ -1135,31 +1135,31 @@ function init(){
     };
     state.manualLessons.push(lesson);
     save(); renderLessons();
-    toast("Урок добавлен на "+fmtDate(ui.date));
+    toast("Lesson added for "+fmtDate(ui.date));
   });
   $("copyLesson").addEventListener("click",function(){
     var entries=entriesFor(ui.date,ui.classId,ui.subject,ui.typeId);
-    if(!entries.length){toast("В этом уроке пока нет оценок");return;}
-    copyText(lessonExportText(ui.date,ui.classId,ui.subject,ui.typeId),"Список урока скопирован");
+    if(!entries.length){toast("No grades in this lesson yet");return;}
+    copyText(lessonExportText(ui.date,ui.classId,ui.subject,ui.typeId),"Lesson list copied");
   });
   $("csvLesson").addEventListener("click",function(){
     var entries=entriesFor(ui.date,ui.classId,ui.subject,ui.typeId);
-    if(!entries.length){toast("В этом уроке пока нет оценок");return;}
+    if(!entries.length){toast("No grades in this lesson yet");return;}
     download(lessonCsvName(ui.date,ui.classId,ui.subject,ui.typeId),entriesCsv(entries),"text/csv;charset=utf-8");
-    toast("CSV урока скачан");
+    toast("Lesson CSV downloaded");
   });
   $("historySearch").addEventListener("input",renderHistory);
   $("historyClass").addEventListener("change",renderHistory);
   $("backupBtn").addEventListener("click",function(){
     var payload={app:"zhurnal-otsenok",version:1,exportedAt:new Date().toISOString(),data:state};
     download("zhurnal-otsenok-backup-"+todayIso+".json",JSON.stringify(payload,null,2),"application/json");
-    toast("Резервная копия скачана");
+    toast("Backup downloaded");
   });
   $("csvAllBtn").addEventListener("click",function(){
     var entries=allEntriesSorted();
-    if(!entries.length){toast("Оценок пока нет");return;}
+    if(!entries.length){toast("No grades yet");return;}
     download("grades-all-"+todayIso+".csv",entriesCsv(entries),"text/csv;charset=utf-8");
-    toast("Все оценки скачаны в CSV");
+    toast("All grades downloaded as CSV");
   });
   $("importFile").addEventListener("change",function(){
     var file=$("importFile").files[0];
@@ -1174,17 +1174,17 @@ function init(){
         var count=Object.keys(pendingImport.grades).length;
         var box=$("importPending");
         box.className="note import-pending show";
-        box.innerHTML="<b>Файл прочитан:</b> в нём "+count+" оценок. Загрузка заменит текущие данные журнала. "+
+        box.innerHTML="<b>File read:</b> it contains "+count+" grades. Uploading will replace the journal's current data. "+
           '<span style="display:inline-flex;gap:8px;margin-left:8px;flex-wrap:wrap">'+
-          '<button type="button" class="btn small primary" id="importApply">Заменить данные</button>'+
-          '<button type="button" class="btn small" id="importCancel">Отмена</button></span>';
+          '<button type="button" class="btn small primary" id="importApply">Replace data</button>'+
+          '<button type="button" class="btn small" id="importCancel">Cancel</button></span>';
         $("importApply").addEventListener("click",function(){
           state=pendingImport; pendingImport=null; sanitizeState();
           box.className="note import-pending"; box.innerHTML="";
           $("importFile").value="";
           if(state.ui&&state.ui.date){ui.date=state.ui.date;$("dateInput").value=ui.date;}
           ensureType(); save(); renderLessons(); renderEntry(); renderHistory();
-          toast("Резервная копия загружена");
+          toast("Backup uploaded");
         });
         $("importCancel").addEventListener("click",function(){
           pendingImport=null;
@@ -1192,7 +1192,7 @@ function init(){
           $("importFile").value="";
         });
       }catch(e){
-        toast("Не удалось прочитать файл — нужна резервная копия этого журнала (JSON)");
+        toast("Couldn't read the file — you need a backup of this journal (JSON)");
         $("importFile").value="";
       }
     };
@@ -1202,14 +1202,14 @@ function init(){
     var btn=$("clearAllBtn");
     if(!btn.dataset.armed){
       btn.dataset.armed="1"; btn.classList.add("armed");
-      btn.textContent="Точно удалить всё? Нажми ещё раз";
-      setTimeout(function(){delete btn.dataset.armed;btn.classList.remove("armed");btn.textContent="Удалить все данные журнала";},4000);
+      btn.textContent="Delete everything for sure? Tap again";
+      setTimeout(function(){delete btn.dataset.armed;btn.classList.remove("armed");btn.textContent="Delete all journal data";},4000);
       return;
     }
     state=emptyState();
-    delete btn.dataset.armed; btn.classList.remove("armed"); btn.textContent="Удалить все данные журнала";
+    delete btn.dataset.armed; btn.classList.remove("armed"); btn.textContent="Delete all journal data";
     ensureType(); save(); renderLessons(); renderEntry(); renderHistory();
-    toast("Все данные удалены");
+    toast("All data deleted");
   });
   document.addEventListener("keydown",function(ev){
     if(ui.tab!=="entry"||isNoGradeSubject(ui.subject)) return;
