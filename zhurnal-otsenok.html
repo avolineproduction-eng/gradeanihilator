@@ -1343,70 +1343,30 @@ document.addEventListener("DOMContentLoaded",init);
     sync.auth = auth; sync.db = db; sync.docRef = docRef; sync.ready = true;
     var provider = new authMod.GoogleAuthProvider();
 
-    /* --- Redirect sign-in bookkeeping -----------------------------------
-       A full-page redirect only restores the session if Auth persistence
-       survives it. In some browsers / in-app WebViews storage is blocked
-       or partitioned, so Firebase silently falls back to in-memory
-       persistence and the redirect comes back signed out with no error.
-       We therefore (a) explicitly request browserLocalPersistence BEFORE
-       any redirect handling, and (b) remember in sessionStorage that a
-       redirect was started, so a return with no user can be reported
-       instead of silently staying on "Cloud sync off". */
-    var PENDING_KEY = "gradejournal-signin-pending";
-    var redirectDone = false;
-    function isPending(){
-      try{ return window.sessionStorage.getItem(PENDING_KEY) === "1"; }catch(e){ return false; }
-    }
-    function setPending(){
-      try{ window.sessionStorage.setItem(PENDING_KEY, "1"); }catch(e){}
-    }
-    function clearPending(){
-      try{ window.sessionStorage.removeItem(PENDING_KEY); }catch(e){}
-    }
-    function maybeReportIncomplete(){
-      /* Only report once the redirect result has settled and there is
-         still no signed-in user: the redirect happened but the session
-         was lost on the way back. */
-      if(redirectDone && isPending() && !sync.signedIn){
-        clearPending();
-        setStatus("Sign-in did not complete \u2014 please try again");
-      }
-    }
+    /* --- Popup sign-in --------------------------------------------------
+       Popup keeps the journal page alive (no full-page redirect, so no
+       session loss on the way back). The original popup failure
+       ("The requested action is invalid") happened before the API key
+       referrers were fixed to allow the auth handler on
+       grade-journal-6a85f.firebaseapp.com, so popup is worth retrying
+       now that the referrers and the authorized domains are in place.
+       Errors are surfaced with their real code, never swallowed. */
     function errCode(err){ return (err && err.code) ? err.code : "unknown"; }
 
     function startAuth(){
       if(signInBtn) signInBtn.addEventListener("click", function(){
         setStatus("Signing in with Google\u2026");
-        setPending();
         try{
-          var p = authMod.signInWithRedirect(auth, provider);
-          if(p && p.catch) p.catch(function(err){
-            clearPending();
-            setStatus("Google sign-in failed (" + errCode(err) + ") \u2014 grades are saved in this browser");
+          var p = authMod.signInWithPopup(auth, provider);
+          if(p && p.then) p.then(function(result){
+            if(result && result.user) setStatus("Signed in, syncing\u2026");
+          }).catch(function(err){
+            var msg = (err && err.message) ? err.message : "";
+            setStatus("Google sign-in failed (" + errCode(err) + ")" + (msg ? ": " + msg : "") + " \u2014 grades are saved in this browser");
           });
         }catch(err){
-          clearPending();
           setStatus("Google sign-in failed (" + errCode(err) + ") \u2014 grades are saved in this browser");
         }
-      });
-      /* Redirect sign-in returns to this page: surface any error with its
-         code instead of swallowing it. A successful return is visible
-         here and then handled by onAuthStateChanged below. */
-      authMod.getRedirectResult(auth).then(function(result){
-        redirectDone = true;
-        if(result && result.user){
-          clearPending();
-          setStatus("Signed in, syncing\u2026");
-        }else{
-          /* No redirect result: give onAuthStateChanged a moment to
-             report a user before declaring the sign-in incomplete. */
-          setTimeout(maybeReportIncomplete, 2000);
-        }
-      }).catch(function(err){
-        redirectDone = true;
-        clearPending();
-        var msg = (err && err.message) ? err.message : "";
-        setStatus("Google sign-in failed (" + errCode(err) + ")" + (msg ? ": " + msg : "") + " \u2014 grades are saved in this browser");
       });
     }
     if(signOutBtn) signOutBtn.addEventListener("click", function(){
@@ -1442,11 +1402,10 @@ document.addEventListener("DOMContentLoaded",init);
       setStatus("Updated from another device \u00b7 " + nowTime());
     }
 
-    /* Explicit persistence BEFORE any redirect handling: without this,
-       browsers / in-app WebViews that block or partition storage fall
-       back to in-memory persistence and a redirect silently loses the
-       session. If persistence cannot be set, say so with the real error
-       code and do NOT proceed to redirect handling blindly. */
+    /* Explicit persistence BEFORE wiring auth: keeps the signed-in
+       session in local storage so it survives page reloads. If
+       persistence cannot be set, say so with the real error code and
+       do NOT proceed to sign-in handling blindly. */
     authMod.setPersistence(auth, authMod.browserLocalPersistence).then(function(){
       startAuth();
       authMod.onAuthStateChanged(auth, function(user){
@@ -1454,18 +1413,9 @@ document.addEventListener("DOMContentLoaded",init);
       setSignedInUI(user);
       if(!user){
         if(sync.unsubscribe){ sync.unsubscribe(); sync.unsubscribe = null; }
-        if(isPending()){
-          /* A redirect was started but we came back signed out. The
-             redirect result may not have settled yet, so give it a
-             moment before reporting the incomplete sign-in. */
-          setStatus("Cloud sync off \u2014 grades are saved only in this browser until you sign in.");
-          setTimeout(maybeReportIncomplete, 3000);
-        }else{
-          setStatus("Cloud sync off \u2014 grades are saved only in this browser until you sign in.");
-        }
+        setStatus("Cloud sync off \u2014 grades are saved only in this browser until you sign in.");
         return;
       }
-      clearPending();
       setStatus("Syncing with cloud\u2026");
       fsMod.getDoc(docRef).then(function(snap){
         var localJSON = stateJSON();
