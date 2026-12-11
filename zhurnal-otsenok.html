@@ -1345,9 +1345,24 @@ document.addEventListener("DOMContentLoaded",init);
 
     if(signInBtn) signInBtn.addEventListener("click", function(){
       setStatus("Signing in with Google\u2026");
-      authMod.signInWithPopup(auth, provider).catch(function(){
-        setStatus("Google sign-in failed \u2014 grades are saved in this browser");
-      });
+      try{
+        var p = authMod.signInWithRedirect(auth, provider);
+        if(p && p.catch) p.catch(function(err){
+          var code = (err && err.code) ? err.code : "unknown";
+          setStatus("Google sign-in failed (" + code + ") \u2014 grades are saved in this browser");
+        });
+      }catch(err){
+        var code = (err && err.code) ? err.code : "unknown";
+        setStatus("Google sign-in failed (" + code + ") \u2014 grades are saved in this browser");
+      }
+    });
+    /* Redirect sign-in returns to this page: surface any error with its code
+       instead of swallowing it. A successful return is handled by
+       onAuthStateChanged below. */
+    authMod.getRedirectResult(auth).catch(function(err){
+      var code = (err && err.code) ? err.code : "unknown";
+      var msg = (err && err.message) ? err.message : "";
+      setStatus("Google sign-in failed (" + code + ")" + (msg ? ": " + msg : "") + " \u2014 grades are saved in this browser");
     });
     if(signOutBtn) signOutBtn.addEventListener("click", function(){
       if(sync.unsubscribe){ sync.unsubscribe(); sync.unsubscribe = null; }
