@@ -49,6 +49,10 @@ input[type="date"]{
 .weekday{font-family:"PT Serif",Georgia,serif;font-size:22px;font-weight:700;color:var(--navy)}
 .saved{font-size:13px;color:var(--muted);text-align:right}
 .saved b{color:var(--accent)}
+.authbox{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.auth-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.auth-email{font-weight:700;font-size:14px;overflow-wrap:anywhere;text-align:right}
+.cloud-status{font-size:13px;color:var(--muted);text-align:right;max-width:340px}
 .tabs{
   display:flex;gap:6px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);
   border-radius:14px;padding:6px;box-shadow:var(--shadow);position:sticky;top:8px;z-index:30;margin-bottom:18px;
@@ -259,6 +263,14 @@ textarea.preview{
       </div>
     </div>
     <div class="saved" id="savedLabel">Grades are stored in this browser</div>
+    <div class="authbox" id="authBox">
+      <div class="auth-row">
+        <button class="btn small primary" id="signInBtn" type="button">Sign in with Google</button>
+        <span class="auth-email" id="authEmail" hidden></span>
+        <button class="btn small" id="signOutBtn" type="button" hidden>Sign out</button>
+      </div>
+      <div class="cloud-status" id="cloudStatus">Cloud sync off — grades are saved only in this browser until you sign in.</div>
+    </div>
   </div>
 
   <nav class="tabs" role="tablist" aria-label="Journal sections">
@@ -457,11 +469,18 @@ sanitizeState();
 
 function save(){
   state.ui = {date:ui.date,classId:ui.classId,subject:ui.subject,typeId:ui.typeId};
-  if(!storageOk){ setSavedLabel(false); return; }
-  try{
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    setSavedLabel(true);
-  }catch(e){ storageOk=false; setSavedLabel(false); }
+  if(!storageOk){ setSavedLabel(false); }
+  else{
+    try{
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      setSavedLabel(true);
+    }catch(e){ storageOk=false; setSavedLabel(false); }
+  }
+  /* Cloud sync (Firebase): debounced upload of the full state. No-op when
+     signed out or when the Firebase script has not loaded. */
+  if(window.cloudSync && window.cloudSync.scheduleUpload){
+    try{ window.cloudSync.scheduleUpload(); }catch(e){}
+  }
 }
 function setSavedLabel(ok){
   var el = document.getElementById("savedLabel");
@@ -474,6 +493,39 @@ function setSavedLabel(ok){
     el.innerHTML = "<b>The browser won't let me save.</b><br>Download a backup in the “All Grades” tab";
   }
 }
+
+/* ===== Bridge for Firebase cloud sync (see the script at the end of the file) ===== */
+window.journalBridge = {
+  getStateJSON: function(){
+    try{ return JSON.stringify(state); }catch(e){ return null; }
+  },
+  applyStateJSON: function(json){
+    try{
+      var parsed = JSON.parse(json);
+      if(!parsed || typeof parsed !== "object") return;
+      state = Object.assign(emptyState(), parsed);
+      sanitizeState();
+      if(state.ui){
+        if(state.ui.date) ui.date = state.ui.date;
+        if(state.ui.classId && ROSTERS[state.ui.classId]) ui.classId = state.ui.classId;
+        if(state.ui.subject) ui.subject = state.ui.subject;
+        if(state.ui.typeId) ui.typeId = state.ui.typeId;
+      }
+      ui.selected = null;
+      var di = document.getElementById("dateInput");
+      if(di) di.value = ui.date;
+      if(typeof ensureType === "function") ensureType();
+      if(typeof renderLessons === "function") renderLessons();
+      if(typeof renderEntry === "function") renderEntry();
+      if(typeof renderHistory === "function") renderHistory();
+    }catch(e){}
+  },
+  rerender: function(){
+    if(typeof renderLessons === "function") renderLessons();
+    if(typeof renderEntry === "function") renderEntry();
+    if(typeof renderHistory === "function") renderHistory();
+  }
+};
 
 /* ===== Helpers ===== */
 function $(id){return document.getElementById(id);}
@@ -1231,6 +1283,160 @@ function init(){
   });
 }
 document.addEventListener("DOMContentLoaded",init);
+</script>
+<script>
+/* ===== Firebase cloud sync (Firestore + Google sign-in) =====
+   Project: grade-journal-6a85f. Rules allow read/write only to the signed-in
+   user poketrainer986@gmail.com. The whole journal state lives in one
+   document: collection "journals", doc "main", same shape as localStorage.
+   If Firebase / the CDN is unreachable, this block fails silently and the
+   journal keeps working locally. */
+(function(){
+  var statusEl = document.getElementById("cloudStatus");
+  var signInBtn = document.getElementById("signInBtn");
+  var signOutBtn = document.getElementById("signOutBtn");
+  var emailEl = document.getElementById("authEmail");
+  function nowTime(){
+    var d = new Date();
+    return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  }
+  function setStatus(msg){ if(statusEl) statusEl.textContent = msg; }
+  function setSignedInUI(user){
+    var signed = !!user;
+    if(signInBtn) signInBtn.hidden = signed;
+    if(signOutBtn) signOutBtn.hidden = !signed;
+    if(emailEl){ emailEl.hidden = !signed; emailEl.textContent = signed ? (user.email || "") : ""; }
+  }
+  var sync = {
+    signedIn: false, ready: false, timer: null, pending: false,
+    lastUploaded: null, unsubscribe: null, auth: null, db: null, docRef: null,
+    _upload: null
+  };
+  /* Called by save() after every local save; debounced ~1s. */
+  sync.scheduleUpload = function(){
+    if(!sync.ready || !sync.signedIn || !sync._upload) return;
+    sync.pending = true;
+    if(sync.timer) clearTimeout(sync.timer);
+    sync.timer = setTimeout(function(){ sync.pending = false; sync._upload(); }, 1000);
+  };
+  window.cloudSync = sync;
+
+  var base = "https://www.gstatic.com/firebasejs/10.12.2/";
+  Promise.all([
+    import(base + "firebase-app.js"),
+    import(base + "firebase-auth.js"),
+    import(base + "firebase-firestore.js")
+  ]).then(function(mods){
+    var appMod = mods[0], authMod = mods[1], fsMod = mods[2];
+    var firebaseConfig = {
+      apiKey: "AIzaSyCgDW4EHE2VihOhYRakoGPwgaUT55lOrcY",
+      authDomain: "grade-journal-6a85f.firebaseapp.com",
+      projectId: "grade-journal-6a85f",
+      storageBucket: "grade-journal-6a85f.firebasestorage.app",
+      messagingSenderId: "149474526818",
+      appId: "1:149474526818:web:17c25a84a81cb9d3ecb33b"
+    };
+    var app = appMod.initializeApp(firebaseConfig);
+    var auth = authMod.getAuth(app);
+    var db = fsMod.getFirestore(app);
+    var docRef = fsMod.doc(db, "journals", "main");
+    sync.auth = auth; sync.db = db; sync.docRef = docRef; sync.ready = true;
+    var provider = new authMod.GoogleAuthProvider();
+
+    if(signInBtn) signInBtn.addEventListener("click", function(){
+      setStatus("Signing in with Google\u2026");
+      authMod.signInWithPopup(auth, provider).catch(function(){
+        setStatus("Google sign-in failed \u2014 grades are saved in this browser");
+      });
+    });
+    if(signOutBtn) signOutBtn.addEventListener("click", function(){
+      if(sync.unsubscribe){ sync.unsubscribe(); sync.unsubscribe = null; }
+      authMod.signOut(auth).catch(function(){});
+    });
+
+    function stateJSON(){
+      return window.journalBridge ? window.journalBridge.getStateJSON() : null;
+    }
+    function gradeCount(json){
+      try{
+        var s = JSON.parse(json);
+        return (s && s.grades) ? Object.keys(s.grades).length : 0;
+      }catch(e){ return 0; }
+    }
+    sync._upload = function(){
+      if(!sync.signedIn) return;
+      var json = stateJSON();
+      if(!json) return;
+      var data;
+      try{ data = JSON.parse(json); }catch(e){ return; }
+      fsMod.setDoc(docRef, data).then(function(){
+        sync.lastUploaded = json;
+        setStatus("Saved to cloud \u00b7 " + nowTime());
+      }).catch(function(){
+        setStatus("Cloud sync error \u2014 grades are saved in this browser");
+      });
+    };
+    function applyRemote(json){
+      if(!window.journalBridge) return;
+      window.journalBridge.applyStateJSON(json);
+      setStatus("Updated from another device \u00b7 " + nowTime());
+    }
+
+    authMod.onAuthStateChanged(auth, function(user){
+      sync.signedIn = !!user;
+      setSignedInUI(user);
+      if(!user){
+        if(sync.unsubscribe){ sync.unsubscribe(); sync.unsubscribe = null; }
+        setStatus("Cloud sync off \u2014 grades are saved only in this browser until you sign in.");
+        return;
+      }
+      setStatus("Syncing with cloud\u2026");
+      fsMod.getDoc(docRef).then(function(snap){
+        var localJSON = stateJSON();
+        var localCount = gradeCount(localJSON);
+        if(snap.exists()){
+          var cloudData = snap.data();
+          var cloudJSON = JSON.stringify(cloudData);
+          var cloudCount = (cloudData && cloudData.grades) ? Object.keys(cloudData.grades).length : 0;
+          if(cloudCount > 0){
+            /* Cloud wins when it has grades. */
+            if(cloudJSON !== localJSON) applyRemote(cloudJSON);
+            else setStatus("Synced with cloud \u00b7 " + nowTime());
+          } else if(localCount > 0){
+            /* Cloud doc exists but is empty: one-time migration of local grades. */
+            sync._upload();
+            setStatus("Local grades uploaded to cloud \u00b7 " + nowTime());
+          } else {
+            setStatus("Signed in \u2014 grades will sync to the cloud \u00b7 " + nowTime());
+          }
+        } else if(localCount > 0){
+          /* No cloud doc yet: one-time migration of local grades. */
+          sync._upload();
+          setStatus("Local grades uploaded to cloud \u00b7 " + nowTime());
+        } else {
+          setStatus("Signed in \u2014 grades will sync to the cloud \u00b7 " + nowTime());
+        }
+        if(!sync.unsubscribe){
+          sync.unsubscribe = fsMod.onSnapshot(docRef, function(s2){
+            if(!s2.exists()) return;
+            var remoteJSON = JSON.stringify(s2.data());
+            if(remoteJSON === sync.lastUploaded) return; /* our own write echo */
+            if(sync.pending) return;                     /* a local write is queued */
+            if(remoteJSON === stateJSON()) return;        /* already in sync */
+            applyRemote(remoteJSON);
+          }, function(){
+            setStatus("Cloud sync error \u2014 grades are saved in this browser");
+          });
+        }
+      }).catch(function(){
+        setStatus("Cloud sync error \u2014 grades are saved in this browser");
+      });
+    });
+  }).catch(function(){
+    /* CDN / Firebase unreachable: keep working locally. */
+    setStatus("Cloud sync unavailable \u2014 grades are saved in this browser");
+  });
+})();
 </script>
 </body>
 </html>
